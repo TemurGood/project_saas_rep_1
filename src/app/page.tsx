@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import {
   BookOpen,
   Sparkles,
@@ -20,6 +21,7 @@ import {
   SpellCheck,
   ChevronRight,
   AlertTriangle,
+  Film,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -464,6 +466,14 @@ export default function RussianAiTutorSaaS() {
                   <span>Купить Pro (Stripe)</span>
                 </Button>
               )}
+
+              <Link
+                href="/promo"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-[#E19D29]/20 text-[#E19D29] border border-[#E19D29]/50 hover:bg-[#E19D29] hover:text-[#2E3604]"
+              >
+                <Film className="w-3.5 h-3.5" />
+                <span>Промо-ролик (/brag)</span>
+              </Link>
             </div>
           </div>
         </div>

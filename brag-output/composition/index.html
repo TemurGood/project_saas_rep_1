@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --dark-olive: #2E3604;
+        --olive: #4E5E07;
+        --amber: #E19D29;
+        --alabaster: #D8D2CF;
+        --taupe: #8D8179;
+        --font-heading: "Great Vibes", cursive;
+        --font-body: "Geist Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #2E3604;
+        color: #D8D2CF;
+        font-family: var(--font-body);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #2E3604;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .font-heading {
+        font-family: var(--font-heading);
+        font-weight: 400;
+      }
+      .pill-amber {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #E19D29;
+        color: #2E3604;
+        font-weight: 700;
+        font-size: 20px;
+        padding: 10px 24px;
+        border-radius: 999px;
+      }
+      .pill-olive {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #4E5E07;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 20px;
+        padding: 10px 24px;
+        border-radius: 999px;
+      }
+      .card-dark {
+        background-color: #2E3604;
+        border: 3px solid #E19D29;
+        border-radius: 28px;
+        color: #FFFFFF;
+        padding: 36px;
+      }
+      .card-light {
+        background-color: #FFFFFF;
+        border: 3px solid #4E5E07;
+        border-radius: 28px;
+        color: #2E3604;
+        padding: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- SCENE 1: HOOK & BRAND REVEAL (0.0s - 4.0s) -->
+      <section
+        id="scene-1"
+        class="clip"
+        data-start="0"
+        data-duration="4.0"
+        data-track-index="1"
+        style="background: radial-gradient(circle at 50% 35%, #3d4806 0%, #2E3604 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px;"
+      >
+        <div id="s1-errors" style="display: flex; gap: 36px; margin-bottom: 36px;">
+          <div
+            id="s1-err-1"
+            style="background-color: #FFFFFF; color: #2E3604; border: 4px solid #E19D29; border-radius: 24px; padding: 24px 42px; font-size: 34px; font-weight: 700;"
+          >
+            ✗ зво́нит? &nbsp;→&nbsp; ✓ звони́т!
+          </div>
+          <div
+            id="s1-err-2"
+            style="background-color: #FFFFFF; color: #2E3604; border: 4px solid #E19D29; border-radius: 24px; padding: 24px 42px; font-size: 34px; font-weight: 700;"
+          >
+            ✗ одеть очки? &nbsp;→&nbsp; ✓ наде́ть очки́!
+          </div>
+        </div>
+
+        <div id="s1-brand" style="display: flex; align-items: center; gap: 32px; margin-bottom: 24px;">
+          <div
+            style="width: 112px; height: 112px; border-radius: 28px; background-color: #E19D29; color: #2E3604; display: flex; align-items: center; justify-content: center; font-size: 68px; font-weight: 700;"
+          >
+            Ъ
+          </div>
+          <h1 class="font-heading" style="font-size: 148px; color: #E19D29; line-height: 1.05;">
+            Слово.AI
+          </h1>
+        </div>
+
+        <p
+          id="s1-sub"
+          style="font-size: 34px; color: #FFFFFF; font-weight: 700; text-align: center; max-width: 1380px; margin-bottom: 28px;"
+        >
+          Персональный AI-репетитор по русскому языку
+        </p>
+
+        <div id="s1-badges" style="display: flex; gap: 20px;">
+          <span class="pill-amber">Модель: gemini-3.5-flash-lite</span>
+          <span class="pill-olive">Векторная база знаний RAG (gemini-embedding-001)</span>
+        </div>
+      </section>
+
+      <!-- SCENE 2: 3 STAGES (A1-C2) & FREE TIER 12:00 NOON RESET (4.0s - 9.5s) -->
+      <section
+        id="scene-2"
+        class="clip"
+        data-start="4.0"
+        data-duration="5.5"
+        data-track-index="1"
+        style="background-color: #D8D2CF; color: #2E3604; padding: 56px 80px; display: flex; flex-direction: column; justify-content: space-between;"
+      >
+        <!-- App Top Bar -->
+        <div
+          id="s2-topbar"
+          style="background-color: #2E3604; color: #FFFFFF; border-radius: 24px; padding: 22px 36px; display: flex; align-items: center; justify-content: space-between; border: 3px solid #4E5E07;"
+        >
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="width: 56px; height: 56px; border-radius: 16px; background-color: #E19D29; color: #2E3604; font-weight: 700; font-size: 32px; display: flex; align-items: center; justify-content: center;">
+              Ъ
+            </div>
+            <span class="font-heading" style="font-size: 58px; color: #E19D29; line-height: 1;">Слово.AI</span>
+            <span class="pill-amber" style="font-size: 18px;">Траектория A1 → C2</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="background-color: #4E5E07; color: #FFFFFF; padding: 12px 24px; border-radius: 16px; font-size: 22px; font-weight: 700;">
+              ⏱ Free: 10:00 мин/день • Сброс в 12:00 (Полдень)
+            </div>
+            <div style="background-color: #E19D29; color: #2E3604; padding: 12px 24px; border-radius: 16px; font-size: 22px; font-weight: 700;">
+              ★ 340 XP • 5 дней
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Stage Cards -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 28px 0;">
+          <div id="s2-card-1" class="card-light">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span class="font-heading" style="font-size: 56px; color: #2E3604;">Начальный</span>
+              <span class="pill-olive" style="font-size: 18px;">A1 – A2</span>
+            </div>
+            <p style="font-size: 22px; font-weight: 700; color: #2E3604; margin-bottom: 14px;">
+              Фундамент речи и 6 падежей
+            </p>
+            <div style="background-color: #D8D2CF; padding: 16px; border-radius: 16px; font-size: 19px; color: #2E3604; font-weight: 600;">
+              • A1: Алфавит, ударения, род<br />
+              • A2: 6 падежей и корни слов
+            </div>
+          </div>
+
+          <div id="s2-card-2" class="card-light">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span class="font-heading" style="font-size: 56px; color: #2E3604;">Продвинутый</span>
+              <span class="pill-olive" style="font-size: 18px;">B1 – B2</span>
+            </div>
+            <p style="font-size: 22px; font-weight: 700; color: #2E3604; margin-bottom: 14px;">
+              Виды глаголов, Н/НН и обороты
+            </p>
+            <div style="background-color: #D8D2CF; padding: 16px; border-radius: 16px; font-size: 19px; color: #2E3604; font-weight: 600;">
+              • B1: Виды НСВ/СВ и спряжения<br />
+              • B2: Причастия и пунктуация СПП
+            </div>
+          </div>
+
+          <div id="s2-card-3" class="card-dark">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span class="font-heading" style="font-size: 56px; color: #E19D29;">Эксперт</span>
+              <span class="pill-amber" style="font-size: 18px;">C1 – C2</span>
+            </div>
+            <p style="font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px;">
+              Риторика и уровень носителя
+            </p>
+            <div style="background-color: #4E5E07; padding: 16px; border-radius: 16px; font-size: 19px; color: #FFFFFF; font-weight: 600;">
+              • C1: Паронимы и деловой стиль<br />
+              • C2: Фразеология и авторский слог
+            </div>
+          </div>
+        </div>
+
+        <!-- Free Tier Strip -->
+        <div
+          id="s2-free-strip"
+          style="background-color: #2E3604; color: #FFFFFF; border-radius: 24px; padding: 24px 36px; display: flex; align-items: center; justify-content: space-between; border: 3px solid #E19D29;"
+        >
+          <span style="font-size: 26px; font-weight: 700; color: #E19D29;">
+            ТАРИФ FREE ($0):
+          </span>
+          <span style="font-size: 23px; font-weight: 600; color: #FFFFFF;">
+            ✓ 5 уроков бесплатно &nbsp;•&nbsp; ✓ Квизы и задачи &nbsp;•&nbsp; ✓ Грамматика и правописание &nbsp;•&nbsp; ✓ Сброс в 12:00
+          </span>
+        </div>
+      </section>
+
+      <!-- SCENE 3: AI TUTOR, GRAMMAR & VECTOR RAG IN ACTION (9.5s - 15.5s) -->
+      <section
+        id="scene-3"
+        class="clip"
+        data-start="9.5"
+        data-duration="6.0"
+        data-track-index="1"
+        style="background-color: #2E3604; color: #FFFFFF; padding: 60px 80px; display: flex; flex-direction: column; justify-content: space-between;"
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <span class="pill-amber" style="margin-bottom: 10px;">Живой AI-разбор • gemini-3.5-flash-lite</span>
+            <h2 class="font-heading" style="font-size: 74px; color: #E19D29; line-height: 1.1;">
+              Грамматика, Правописание и Векторный RAG
+            </h2>
+          </div>
+          <div class="pill-olive" style="font-size: 22px;">
+            27 векторных чанков • gemini-embedding-001
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: stretch;">
+          <!-- Left: Grammar & Spelling Check -->
+          <div id="s3-grammar-box" class="card-light" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 20px; font-weight: 700; color: #4E5E07; margin-bottom: 12px;">
+                ТРЕНАЖЁР «ГРАММАТИКА И ПРАВОПИСАНИЕ»
+              </div>
+              <div
+                style="background-color: #D8D2CF; border-radius: 18px; padding: 20px; font-size: 23px; color: #2E3604; font-weight: 600; margin-bottom: 20px;"
+              >
+                «Преподаватель <u>предлогает</u> разобрать тему <u>согласно расписания</u> и <u>оплатить за курс</u>.»
+              </div>
+            </div>
+
+            <div
+              id="s3-ai-fix"
+              style="background-color: #2E3604; color: #FFFFFF; border-radius: 20px; padding: 24px; border: 3px solid #E19D29;"
+            >
+              <div style="font-size: 20px; font-weight: 700; color: #E19D29; margin-bottom: 10px;">
+                ✓ Исправление Слово.AI (gemini-3.5-flash-lite):
+              </div>
+              <p style="font-size: 22px; line-height: 1.45; color: #FFFFFF; font-weight: 600;">
+                1. <strong>предлага́ет</strong> — в корне <em>-ЛАГ-/-ЛОЖ-</em> перед Г пишется А.<br />
+                2. <strong>согласно расписанию</strong> — предлог требует Дательного падежа.<br />
+                3. <strong>оплати́ть курс</strong> — переходный глагол без предлога «за».
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Vector RAG Engine -->
+          <div id="s3-rag-box" class="card-dark" style="background-color: #394405; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                <span style="font-size: 22px; font-weight: 700; color: #E19D29;">ВЕКТОРНЫЙ ПОИСК RAG</span>
+                <span class="pill-amber" style="font-size: 18px;">Cosine: 94%</span>
+              </div>
+              <div style="background-color: #2E3604; border-radius: 18px; padding: 20px; margin-bottom: 16px; border: 2px solid #8D8179;">
+                <div style="font-size: 20px; font-weight: 700; color: #E19D29; margin-bottom: 6px;">
+                  📄 rag_data/faq.md • price_list.md • schedule.md
+                </div>
+                <div style="font-size: 19px; color: #FFFFFF; line-height: 1.4;">
+                  Синхронизация расписания преподавателей, прайс-листа, условий рассрочки и правил обучения с мгновенным векторным индексом.
+                </div>
+              </div>
+            </div>
+
+            <div style="background-color: #4E5E07; border-radius: 18px; padding: 18px 22px; font-size: 20px; font-weight: 700; color: #FFFFFF;">
+              ✓ База данных: Neon Serverless Postgres 18
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: PRO STUDIO (PRONUNCIATION, SPEAKING, LISTENING, ERRORS) & STRIPE (15.5s - 19.5s) -->
+      <section
+        id="scene-4"
+        class="clip"
+        data-start="15.5"
+        data-duration="4.0"
+        data-track-index="1"
+        style="background-color: #D8D2CF; color: #2E3604; padding: 56px 80px; display: flex; flex-direction: column; justify-content: space-between;"
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <span class="pill-amber" style="font-size: 22px;">ТАРИФ PRO • БЕЗЛИМИТ ∞</span>
+            <h2 class="font-heading" style="font-size: 74px; color: #2E3604; line-height: 1;">
+              Голосовая практика и Stripe Billing
+            </h2>
+          </div>
+          <div style="background-color: #2E3604; color: #E19D29; padding: 14px 28px; border-radius: 18px; font-size: 24px; font-weight: 700;">
+            Stripe Checkout • $19/мес
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px;">
+          <!-- Left: 4 Pro Features -->
+          <div id="s4-pro-grid" class="card-dark" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <span style="font-size: 22px; font-weight: 700; color: #E19D29;">
+                  🎙️ ПРОВЕРКА ПРОИЗНОШЕНИЯ И УДАРЕНИЙ
+                </span>
+                <span class="pill-amber" style="font-size: 20px;">Точность: 96%</span>
+              </div>
+              <div style="background-color: #4E5E07; border-radius: 18px; padding: 20px; font-size: 25px; font-weight: 700; color: #FFFFFF; margin-bottom: 22px;">
+                «Преподава́тель позвони́т нам в сре́ду, что́бы подписа́ть догово́р»
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+              <div style="background-color: #FFFFFF; color: #2E3604; padding: 18px; border-radius: 16px; font-weight: 700; font-size: 20px;">
+                💬 Speaking<br />
+                <span style="font-size: 16px; font-weight: 600;">Ролевые AI-диалоги</span>
+              </div>
+              <div style="background-color: #FFFFFF; color: #2E3604; padding: 18px; border-radius: 16px; font-weight: 700; font-size: 20px;">
+                🎧 Listening<br />
+                <span style="font-size: 16px; font-weight: 600;">0.8x • 1.0x • 1.2x + Диктант</span>
+              </div>
+              <div style="background-color: #FFFFFF; color: #2E3604; padding: 18px; border-radius: 16px; font-weight: 700; font-size: 20px;">
+                🔍 Разбор ошибок<br />
+                <span style="font-size: 16px; font-weight: 600;">Синтаксис и Розенталь</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Stripe Card -->
+          <div id="s4-stripe-card" class="card-light" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 20px; font-weight: 700; color: #4E5E07; margin-bottom: 10px;">
+                ОПЛАТА ЧЕРЕЗ STRIPE (GOOD CORP.)
+              </div>
+              <div style="font-size: 52px; font-weight: 700; color: #2E3604; margin-bottom: 8px;">
+                $19.00 <span style="font-size: 22px;">/ месяц</span>
+              </div>
+              <div style="font-size: 19px; color: #2E3604; font-weight: 600; margin-bottom: 18px;">
+                Неограниченное время (∞) и все 10 уроков A1–C2
+              </div>
+            </div>
+
+            <div
+              style="background-color: #E19D29; color: #2E3604; border-radius: 18px; padding: 20px; text-align: center; font-size: 24px; font-weight: 700;"
+            >
+              ✓ Оплачено через Stripe • PRO Активен
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: OUTRO PACKSHOT (19.5s - 22.0s) -->
+      <section
+        id="scene-5"
+        class="clip"
+        data-start="19.5"
+        data-duration="2.5"
+        data-track-index="1"
+        style="background: radial-gradient(circle at 50% 45%, #4E5E07 0%, #2E3604 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px;"
+      >
+        <div id="s5-logo" style="display: flex; align-items: center; gap: 32px; margin-bottom: 20px;">
+          <div
+            style="width: 116px; height: 116px; border-radius: 30px; background-color: #E19D29; color: #2E3604; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 700;"
+          >
+            Ъ
+          </div>
+          <h2 class="font-heading" style="font-size: 156px; color: #E19D29; line-height: 1;">
+            Слово.AI
+          </h2>
+        </div>
+
+        <p style="font-size: 38px; font-weight: 700; color: #FFFFFF; margin-bottom: 32px; text-align: center;">
+          Говорите и пишите по-русски безупречно
+        </p>
+
+        <div
+          id="s5-cta"
+          style="background-color: #E19D29; color: #2E3604; padding: 20px 48px; border-radius: 999px; font-size: 32px; font-weight: 700; margin-bottom: 24px;"
+        >
+          project-saas-rep-1.vercel.app
+        </div>
+
+        <div style="font-size: 20px; color: #FFFFFF; font-weight: 600;">
+          Next.js • ui.shadcn.com • gemini-3.5-flash-lite • Vector RAG • Neon Postgres • Stripe
+        </div>
+      </section>
+
+      <!-- AUDIO TRACKS -->
+      <audio
+        id="vo"
+        data-start="0"
+        data-duration="22"
+        data-track-index="3"
+        data-volume="1"
+        src="assets/voiceover.wav"
+      ></audio>
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="22"
+        data-track-index="10"
+        data-volume="0.16"
+        src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
+      ></audio>
+      <audio
+        id="sfx-switch"
+        data-start="0.4"
+        data-duration="0.61"
+        data-track-index="11"
+        data-volume="0.65"
+        src="assets/sfx/interface/switch_002.ogg"
+      ></audio>
+      <audio
+        id="sfx-reveal"
+        data-start="1.1"
+        data-duration="0.19"
+        data-track-index="12"
+        data-volume="0.7"
+        src="assets/sfx/impact/impactSoft_medium_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-card1"
+        data-start="4.53"
+        data-duration="0.46"
+        data-track-index="13"
+        data-volume="0.65"
+        src="assets/sfx/casino/card-place-1.ogg"
+      ></audio>
+      <audio
+        id="sfx-card2"
+        data-start="5.53"
+        data-duration="0.46"
+        data-track-index="14"
+        data-volume="0.65"
+        src="assets/sfx/casino/card-place-2.ogg"
+      ></audio>
+      <audio
+        id="sfx-card3"
+        data-start="6.52"
+        data-duration="0.46"
+        data-track-index="15"
+        data-volume="0.65"
+        src="assets/sfx/casino/card-place-3.ogg"
+      ></audio>
+      <audio
+        id="sfx-click"
+        data-start="11.02"
+        data-duration="0.02"
+        data-track-index="16"
+        data-volume="0.7"
+        src="assets/sfx/interface/click_002.ogg"
+      ></audio>
+      <audio
+        id="sfx-pro"
+        data-start="17.02"
+        data-duration="0.13"
+        data-track-index="17"
+        data-volume="0.65"
+        src="assets/sfx/interface/bong_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-outro"
+        data-start="19.6"
+        data-duration="1.48"
+        data-track-index="18"
+        data-volume="0.7"
+        src="assets/sfx/impact/impactBell_heavy_000.ogg"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1: Hook & Brand Reveal (visible from 0s)
+      tl.fromTo(
+        "#s1-err-1",
+        { y: 12, opacity: 1 },
+        { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#s1-err-2",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+        0.35
+      );
+      tl.fromTo(
+        "#s1-brand",
+        { scale: 0.88, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.5)" },
+        0.95
+      );
+      tl.fromTo(
+        "#s1-sub",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+        1.35
+      );
+      tl.fromTo(
+        "#s1-badges",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+        1.65
+      );
+
+      // Scene 2: 3 Stages (beat-grid: 4.53s, 5.53s, 6.52s)
+      tl.fromTo(
+        "#s2-topbar",
+        { y: -30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+        4.1
+      );
+      // beat-grid: card 1 at 4.53s, card 2 at 5.53s, card 3 at 6.52s
+      tl.fromTo(
+        "#s2-card-1",
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        4.53
+      );
+      tl.fromTo(
+        "#s2-card-2",
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        5.53
+      );
+      tl.fromTo(
+        "#s2-card-3",
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        6.52
+      );
+      tl.fromTo(
+        "#s2-free-strip",
+        { y: 25, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+        5.8
+      );
+
+      // Scene 3: Grammar & Vector RAG
+      tl.fromTo(
+        "#s3-grammar-box",
+        { x: -40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        9.6
+      );
+      tl.fromTo(
+        "#s3-ai-fix",
+        { scale: 0.94, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" },
+        10.2
+      );
+      tl.fromTo(
+        "#s3-rag-box",
+        { x: 40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        12.52
+      );
+
+      // Scene 4: PRO Studio & Stripe (beat-locked: 17.02s)
+      tl.fromTo(
+        "#s4-pro-grid",
+        { y: 35, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        15.65
+      );
+      // beat-locked: 17.02s
+      tl.fromTo(
+        "#s4-stripe-card",
+        { scale: 0.92, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" },
+        17.02
+      );
+
+      // Scene 5: Outro Packshot
+      tl.fromTo(
+        "#s5-logo",
+        { scale: 0.88, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" },
+        19.55
+      );
+      tl.fromTo(
+        "#s5-cta",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+        19.65
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
